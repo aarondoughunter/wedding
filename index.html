@@ -949,39 +949,60 @@ footer .legal{font-size:13px;color:rgba(243,246,248,.82);}
     });
   });
 
-  /* ---------- easter egg: a little gold confetti burst for the reply ---------- */
+  /* ---------- easter egg: gold confetti burst for the reply ---------- */
   var yesBtn = document.getElementById('replyBtn');
   if(yesBtn && !reduceMotion){
-    var confettiColors = ['var(--gold)','var(--gold-soft)','var(--slate)','var(--ink)','var(--sand-deep)'];
-    yesBtn.addEventListener('click', function(){
-      var rect = yesBtn.getBoundingClientRect();
-      var originX = rect.left + rect.width/2, originY = rect.top + rect.height/2;
-      for(var i=0;i<26;i++){
+    var confettiColors = ['#b89a6a','#ddc9a3','#ecdfc4','#6b8ba3','#4c6a82','#403c37','#f8f6f1'];
+    function confettiBurst(originX, originY){
+      var count = 90;
+      for(var i=0;i<count;i++){
         var bit = document.createElement('span');
-        var angle = Math.random()*Math.PI*2;
-        var dist = 70 + Math.random()*150;
-        var dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist - 40;
-        var rot = (Math.random()*520 - 260).toFixed(0);
-        var size = 6 + Math.random()*6;
+        var angle = (-Math.PI/2) + (Math.random()-.5)*Math.PI*1.35;   // mostly upward fan
+        var power = 160 + Math.random()*340;
+        var dx = Math.cos(angle)*power;
+        var rise = Math.sin(angle)*power;                               // negative = up
+        var fall = 220 + Math.random()*260;                             // gravity pull at the end
+        var rot = (Math.random()*900 - 450).toFixed(0);
+        var w = 7 + Math.random()*8, h = w*(Math.random()<.5 ? .45 : 1);
+        var round = Math.random()<.25 ? '50%' : '1px';
+        var dur = 1.5 + Math.random()*.7;
         bit.style.cssText = [
           'position:fixed','left:'+originX+'px','top:'+originY+'px',
-          'width:'+size+'px','height:'+(size*.42)+'px',
+          'width:'+w+'px','height:'+h+'px',
           'background:'+confettiColors[i % confettiColors.length],
-          'border-radius:1px','pointer-events:none','z-index:9000',
+          'border-radius:'+round,'pointer-events:none','z-index:9999',
           'opacity:1','transform:translate(-50%,-50%) rotate(0deg)',
-          'transition:transform 1.05s cubic-bezier(.17,.89,.32,1.1), opacity 1.05s ease .25s'
+          'transition:transform '+dur+'s cubic-bezier(.15,.8,.3,1), opacity .6s ease '+(dur-.5)+'s'
         ].join(';');
         document.body.appendChild(bit);
-        (function(bit, dx, dy, rot){
+        (function(bit, dx, rise, fall, rot, dur){
           requestAnimationFrame(function(){
             requestAnimationFrame(function(){
-              bit.style.transform = 'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) rotate('+rot+'deg)';
+              bit.style.transform = 'translate(calc(-50% + '+dx+'px), calc(-50% + '+(rise+fall*.55)+'px)) rotate('+rot+'deg)';
               bit.style.opacity = '0';
             });
           });
-        })(bit, dx, dy, rot);
-        setTimeout(function(b){ return function(){ b.remove(); }; }(bit), 1400);
+          setTimeout(function(){ bit.remove(); }, dur*1000 + 300);
+        })(bit, dx, rise, fall, rot, dur);
       }
+    }
+    var replyBusy = false;
+    yesBtn.addEventListener('click', function(e){
+      // let modified clicks (ctrl/cmd/middle) behave like a normal link
+      if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      if(replyBusy) return;
+      replyBusy = true;
+      var rect = yesBtn.getBoundingClientRect();
+      confettiBurst(rect.left + rect.width/2, rect.top + rect.height/2);
+      var href = yesBtn.href;
+      // hold the RSVP tab back a moment so the burst is seen
+      setTimeout(function(){
+        var w = null;
+        try{ w = window.open(href, '_blank'); }catch(_){}
+        if(w){ try{ w.opener = null; }catch(_){} } else { window.location.href = href; }
+        replyBusy = false;
+      }, 1300);
     });
   }
 })();
