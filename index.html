@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole &amp; Aaron — November 12, 2027</title>
+<meta name="description" content="Join Nicole and Aaron for a weekend wedding celebration in Key Largo, Florida, November 12, 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NICOLE & AARON — single visual world (cream / coastal / brass)
+   Layout idea: one long anchor-scrolled page; fixed nav; hero
+   splits into text + portrait photo; full-bleed color bands
+   mark the weekend schedule, echoing the wireframe's blocks.
+   ============================================================ */
+:root{
+  /* palette re-tuned to match pixel samples pulled from the original
+     Canva wireframe: a neutral warm-paper base (not yellow-cream),
+     a soft charcoal ink (not near-black), the wireframe's exact
+     dusty slate blue, and its muted tan-gold rather than a bright brass. */
+  --ivory:#f2efe8;
+  --ivory-deep:#e9e3d6;
+  --paper:#f8f6f1;
+  --sand:#cbb79e;
+  --sand-deep:#96846f;
+  --ink:#403c37;
+  --ink-soft:#6b655d;
+  --ink-faint:#938c81;
+  --slate:#6b8ba3;
+  --slate-deep:#4c6a82;
+  --slate-ink:#f3f6f8;
+  --gold:#b89a6a;
+  --gold-soft:#ddc9a3;
+  --gold-pale:#ecdfc4;
+  --gold-deep:#6e5230;
+  --gold-line:#c9ab74;
+  --line:#ddd4c3;
+  --shadow: 0 30px 60px -30px rgba(64,60,55,.35);
+  --maxw: 1180px;
+  color-scheme: light;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance;}
+p{margin:0 0 1em;}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+section{position:relative;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ---------- type helpers ---------- */
+.display{font-family:'Italiana', serif; letter-spacing:.02em;}
+.script{font-family:'Mrs Saint Delafield', cursive; font-weight:400; line-height:1;}
+.eyebrow{
+  font-family:'Cormorant Garamond', serif;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  font-size:13px;
+  color:var(--gold-deep);
+}
+.eyebrow.on-dark{color:var(--gold-pale);}
+.tabular{font-variant-numeric:tabular-nums;}
+
+/* ---------- entrance seal overlay ---------- */
+#entrance{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ivory);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .9s ease, visibility .9s ease;
+}
+#entrance.hide{opacity:0;visibility:hidden;pointer-events:none;}
+#entrance .seal-wrap{
+  text-align:center;
+  animation: seal-in 1.1s cubic-bezier(.22,1,.36,1) both;
+}
+/* ---- envelope + letter ---- */
+.envelope{
+  position:relative;width:150px;height:106px;margin:0 auto 26px;
+  perspective:700px;
+}
+.env-back{
+  position:absolute;inset:0;border-radius:3px;overflow:hidden;
+  background:linear-gradient(160deg,var(--paper),var(--ivory-deep));
+  border:1px solid var(--gold-line);
+  box-shadow:0 18px 40px -18px rgba(64,60,55,.45);
+}
+.env-back::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(55deg, transparent 47%, rgba(64,60,55,.07) 50%, transparent 53%),
+    linear-gradient(125deg, transparent 47%, rgba(64,60,55,.07) 50%, transparent 53%);
+}
+.env-letter{
+  position:absolute;left:13px;right:13px;top:9px;bottom:9px;z-index:1;
+  background:var(--paper);border:1px solid var(--line);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(64,60,55,.14);
+  transform:translateY(16px);
+  transition:transform .9s cubic-bezier(.22,1,.36,1) .18s;
+}
+.env-letter .mono{font-family:'Mrs Saint Delafield',cursive;color:var(--gold-deep);font-size:1.7rem;}
+.env-flap{
+  position:absolute;top:0;left:0;width:100%;height:60px;z-index:2;
+  background:linear-gradient(160deg,var(--sand-deep),var(--sand));
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;backface-visibility:hidden;
+  transition:transform .85s cubic-bezier(.65,0,.35,1);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;
+}
+.env-seal{
+  width:22px;height:22px;border-radius:50%;display:block;
+  background:radial-gradient(circle at 32% 28%,#d9bd87,var(--gold) 55%,var(--sand-deep) 100%);
+  box-shadow:0 6px 14px -6px rgba(169,130,63,.6), inset 0 0 0 2px rgba(255,255,255,.25);
+  transition:opacity .3s ease .1s, transform .3s ease .1s;
+}
+#entrance.cracking .seal-wrap{animation:none;}
+#entrance.cracking .env-flap{transform:rotateX(-172deg);}
+#entrance.cracking .env-seal{opacity:0;transform:scale(.4);}
+#entrance.cracking .env-letter{transform:translateY(-32px);}
+#entrance p.script{font-size:2.1rem;color:var(--ink);opacity:0;animation: fade-up .9s ease .5s both;}
+#entrance p.eyebrow{opacity:0;animation: fade-up .9s ease .85s both;margin-top:6px;}
+/* the invitation waits for a click — no auto-open. centered inside the flow
+   (not absolutely positioned) so every element shares one center axis */
+#entrance .envelope{cursor:pointer;}
+#entrance .skip{
+  display:inline-block;margin:30px auto 0;
+  font-family:'Cormorant Garamond',serif;letter-spacing:.28em;text-transform:uppercase;
+  font-size:13px;font-weight:600;color:var(--paper);background:var(--ink);border:1px solid var(--ink);
+  padding:15px 34px;border-radius:999px;cursor:pointer;opacity:0;
+  animation: fade-up .9s ease 1.2s both, ring-pulse 2.6s ease-out 2.4s infinite;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+#entrance .skip:hover,#entrance .skip:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+@keyframes ring-pulse{0%{box-shadow:0 0 0 0 rgba(184,154,106,.55);}70%,100%{box-shadow:0 0 0 16px rgba(184,154,106,0);}}
+/* the page can't be scrolled (and shows no scrollbar) until Begin is clicked */
+body.scroll-lock{overflow:hidden;}
+html:has(body.scroll-lock){overflow:hidden;}
+@keyframes seal-in{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+@keyframes fade-up{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(250,245,234,.97);
+  border-bottom:1px solid var(--line);
+  transition:opacity .6s ease, transform .6s ease, visibility .6s;
+}
+/* cinematic opening: the nav stays out of the way until the hero is left behind
+   (by the Enter button or by scrolling past it) — see the hero-gate script.
+   No-JS fallback below keeps it visible if scripting is unavailable. */
+body.hero-gate header.nav{opacity:0;transform:translateY(-14px);pointer-events:none;visibility:hidden;}
+.nav-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;max-width:var(--maxw);margin:0 auto;
+}
+.brand{
+  font-family:'Italiana',serif;font-size:20px;letter-spacing:.08em;
+  text-decoration:none;color:var(--ink);
+}
+.brand em{font-style:normal;color:var(--gold-deep);}
+nav.links{display:flex;align-items:center;gap:34px;}
+nav.links a{
+  font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.22em;
+  text-transform:uppercase;text-decoration:none;color:var(--ink-soft);
+  padding:4px 0;border-bottom:1px solid transparent;transition:.25s;
+}
+nav.links a:hover{color:var(--slate-deep);border-color:var(--slate-deep);}
+nav.links a.active{color:var(--ink);border-color:var(--slate-deep);}
+nav.links a.cta{
+  color:#fff;background:var(--slate-deep);padding:9px 20px;border-radius:999px;
+  letter-spacing:.18em;border-bottom:1px solid transparent;
+}
+nav.links a.cta:hover{background:var(--ink);border-color:transparent;color:#fff;}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px;}
+.burger span{display:block;width:24px;height:1.5px;background:var(--ink);margin:5px 0;transition:.3s;}
+#mobile-menu{display:none;}
+
+@media (max-width:860px){
+  nav.links{
+    position:fixed;inset:64px 0 0 0;background:var(--ivory);
+    flex-direction:column;justify-content:flex-start;gap:0;
+    padding-top:20px;
+    transform:translateX(100%);transition:transform .35s ease;
+  }
+  nav.links.open{transform:translateX(0);}
+  nav.links a{width:100%;padding:16px 28px;border-bottom:1px solid var(--line) !important;font-size:15px;}
+  nav.links a.cta{border-radius:0;text-align:center;margin-top:6px;}
+  .burger{display:block;}
+}
+
+/* ---------- hero (full-bleed video/photo background, no chrome until you enter) ---------- */
+#home{overflow:clip;}
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;background:var(--sand-deep);}
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 50%;
+}
+/* darkens top/bottom for text + the tide strip, keeps the middle clearer so the footage still reads */
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(28,30,26,.42) 0%, rgba(28,30,26,.08) 34%, rgba(28,30,26,.12) 58%, rgba(28,30,26,.55) 100%);
+}
+.hero-text{
+  position:relative;z-index:2;text-align:center;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  width:100%;max-width:1400px;margin:0 auto;padding:110px 24px 84px;
+}
+.hero-text .eyebrow.on-video{color:var(--gold-pale);}
+.hero-text .names{
+  font-size:clamp(3.6rem,11vw,10rem);line-height:.95;color:#fff;
+  letter-spacing:-.01em;text-shadow:0 2px 34px rgba(20,22,20,.45),0 1px 3px rgba(20,22,20,.25);
+}
+@media (min-width:861px){ .hero-text .names{white-space:nowrap;} }
+.hero-text .amp{
+  color:var(--gold-soft);font-style:italic;font-family:'Mrs Saint Delafield',cursive;
+  padding:0 .1em;display:inline-block;transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  cursor:default;
+}
+.hero-text .amp:hover{transform:scale(1.18) rotate(-4deg);}
+.hero-date{
+  font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.14em;
+  color:rgba(255,255,255,.92);text-transform:uppercase;text-shadow:0 1px 14px rgba(20,22,20,.55);
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;font-size:13.5px;
+  padding:14px 28px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);
+  transition:.25s;cursor:pointer;background:none;color:var(--ink);
+}
+.btn.solid{background:var(--ink);color:var(--paper);}
+.btn.solid:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.btn.gold:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.btn.blue{background:var(--slate-deep);border-color:var(--slate-deep);color:#fff;padding:17px 56px;font-size:15px;}
+.btn.blue:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-2px);}
+.btn.ghost.on-video{border-color:rgba(255,255,255,.75);color:#fff;}
+.btn.ghost.on-video:hover{background:#fff;border-color:#fff;color:var(--ink);}
+
+.tide-strip{
+  position:absolute;left:0;right:0;bottom:0;height:64px;z-index:3;width:100%;display:block;
+}
+.dolphin{offset-path:path('M -40 46 C 140 -10, 300 100, 480 40 S 760 -10, 940 46');
+  animation: leap 9s ease-in-out infinite;}
+@keyframes leap{
+  0%{offset-distance:0%;opacity:0;}
+  6%{opacity:1;}
+  46%{offset-distance:46%;}
+  50%{offset-distance:50%;opacity:1;}
+  58%{opacity:0;}
+  100%{offset-distance:100%;opacity:0;}
+}
+/* the single gateway action — a real, unmistakable button. it sits in the
+   flow under the date, pulses softly, and its arrow bobs. clicking it glides
+   to the next section; the nav appears once that section is reached. */
+.hero-enter{
+  display:inline-flex;align-items:center;gap:14px;margin-top:34px;
+  padding:18px 40px 18px 44px;border-radius:999px;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:1px solid var(--paper);
+  font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:15px;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.55);
+  animation:ring-pulse-w 2.6s ease-out 1s infinite;
+  transition:background .25s ease,color .25s ease,transform .25s ease;
+}
+.hero-enter .he-arrow{display:inline-flex;animation:bob 1.6s ease-in-out infinite;}
+.hero-enter .he-arrow svg{width:18px;height:18px;display:block;}
+.hero-enter:hover,.hero-enter:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-3px);}
+@keyframes bob{0%,100%{transform:translateY(-2px);}50%{transform:translateY(4px);}}
+@keyframes ring-pulse-w{0%{box-shadow:0 10px 30px -10px rgba(0,0,0,.55),0 0 0 0 rgba(255,255,255,.55);}70%,100%{box-shadow:0 10px 30px -10px rgba(0,0,0,.55),0 0 0 18px rgba(255,255,255,0);}}
+
+@media (max-width:860px){
+  .hero-text{padding:108px 20px 48px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-video{display:none;}
+  .hero-enter,.hero-enter .he-arrow{animation:none;}
+}
+/* short/laptop-height windows: tighten the stack */
+@media (max-height:720px){
+  .hero-text{gap:12px;padding-top:84px;padding-bottom:70px;}
+  .hero-enter{margin-top:22px;padding:14px 34px 14px 38px;}
+}
+
+/* ---------- welcome note band ---------- */
+.band{padding:110px 0;}
+.band.ivory-deep{background:var(--ivory-deep);}
+#welcome{
+  position:relative;
+  /* the cardstock render has "You are Invited" embossed across its top ~40%;
+     start the copy roughly halfway down so it never covers it (desktop) */
+  padding-top:min(34vw,700px);padding-bottom:120px;min-height:62.8vw;
+  background:
+    linear-gradient(180deg, rgba(76,106,130,.16), rgba(76,106,130,.05) 32%, rgba(76,106,130,.05) 68%, rgba(76,106,130,.18)),
+    url('photos/invited-paper.jpg') center / cover no-repeat;
+}
+.divider.blue{background:var(--slate);}
+.center{text-align:center;max-width:62ch;margin:0 auto;}
+.welcome-mark{font-size:14vw;line-height:1;opacity:.07;position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease, transform .9s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.08s;} .reveal.d2{transition-delay:.18s;} .reveal.d3{transition-delay:.28s;}
+
+/* ---------- countdown ---------- */
+.countdown-wrap{background:var(--slate-deep);color:var(--slate-ink);padding:86px 0;text-align:center;}
+.countdown-wrap .eyebrow{color:var(--gold-pale);}
+.countdown-wrap h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:8px 0 clamp(24px,3vw,46px);}
+.clock{
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:end;
+  width:100%;padding:0 2vw;margin:0 auto;
+}
+.clock .unit{
+  min-width:0;padding:0 .5vw;
+  border-left:1px solid rgba(243,246,248,.22);
+}
+.clock .unit:first-child{border-left:0;}
+.clock .num{
+  font-family:'Italiana',serif;display:block;line-height:1;
+  font-size:clamp(2.6rem,14.5vw,17rem);letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.clock .lbl{
+  display:block;margin-top:clamp(8px,1.2vw,20px);
+  font-family:'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;
+  font-size:clamp(10px,1.35vw,20px);color:var(--gold-pale);padding-left:.3em;
+}
+
+/* ---------- section headers ---------- */
+.sec-head{text-align:center;max-width:70ch;margin:0 auto 56px;}
+.sec-head .script{font-size:clamp(2.6rem,5vw,3.6rem);color:var(--ink);margin-bottom:6px;}
+.sec-head p{color:var(--ink-soft);}
+.divider{width:46px;height:1px;background:var(--gold);margin:18px auto;}
+
+/* ---------- our story ---------- */
+#story{padding:120px 0 40px;}
+.story-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center;}
+.story-grid.rev{grid-template-columns:1.1fr 1fr;}
+.story-grid.rev .story-copy{order:2;}
+.story-photo{position:relative;}
+.story-photo img{
+  border-radius:2px;box-shadow:var(--shadow);
+  width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 80%;
+}
+.story-photo.wide img{aspect-ratio:3/2;object-position:50% 38%;}
+.story-photo::before{
+  content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold-line);z-index:-1;
+}
+.story-copy p{font-size:18.5px;color:var(--ink-soft);}
+.story-copy .lede{font-size:1.3rem;color:var(--ink);font-style:italic;font-family:'Cormorant Garamond',serif;}
+@media (max-width:860px){
+  .story-grid,.story-grid.rev{grid-template-columns:1fr;gap:30px;}
+  .story-grid.rev .story-copy{order:0;}
+}
+
+/* gallery strip - auto-advancing scroll-snap carousel (no scrollbar, no arrows) */
+.filmstrip{
+  display:flex;gap:14px;overflow-x:auto;padding:70px 28px 40px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+}
+.filmstrip::-webkit-scrollbar{display:none;}
+.filmstrip figure{
+  flex:0 0 auto;width:min(60vw,236px);scroll-snap-align:center;margin:0;
+}
+.filmstrip img{height:300px;width:100%;object-fit:cover;border-radius:2px;}
+.filmstrip figcaption{
+  font-family:'Cormorant Garamond',serif;letter-spacing:.12em;text-transform:uppercase;
+  font-size:11px;color:var(--ink-faint);margin-top:10px;text-align:center;
+}
+
+/* ---------- weekend schedule ---------- */
+#weekend{background:var(--ivory-deep);padding:120px 0;}
+.day{
+  display:grid;grid-template-columns:260px 1fr;gap:40px;padding:46px 0;border-top:1px solid var(--line);
+}
+.day:last-child{border-bottom:1px solid var(--line);}
+.day-when .script{font-size:2rem;display:block;}
+.day-when .dow{font-family:'Cormorant Garamond',serif;letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:var(--ink-faint);}
+.day-time{font-family:'Italiana',serif;font-size:1.1rem;margin-top:10px;color:var(--gold-deep);}
+.chip{
+  display:inline-block;margin-top:10px;font-family:'Cormorant Garamond',serif;letter-spacing:.15em;
+  text-transform:uppercase;font-size:11.5px;border:1px solid var(--sand-deep);color:var(--sand-deep);
+  padding:5px 12px;border-radius:999px;
+}
+.day-title{font-size:1.7rem;margin-bottom:10px;}
+.day p{color:var(--ink-soft);max-width:62ch;}
+@media (max-width:700px){.day{grid-template-columns:1fr;gap:12px;}}
+
+.ceremony-box{
+  margin-top:60px;background:var(--slate-deep);color:var(--slate-ink);border-radius:4px;
+  padding:48px clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+}
+.ceremony-box h3{font-family:'Italiana',serif;font-size:1.7rem;color:var(--gold-pale);margin-bottom:14px;}
+.ceremony-box p{color:var(--slate-ink);}
+.ceremony-box .addr{font-family:'Cormorant Garamond',serif;letter-spacing:.05em;font-size:1.05rem;color:#fff;margin-top:4px;}
+@media (max-width:860px){.ceremony-box{grid-template-columns:1fr;}}
+
+/* ---------- travel ---------- */
+#travel{padding:120px 0;}
+.travel-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:70px;}
+.travel-grid h3{font-family:'Italiana',serif;font-size:1.4rem;margin-bottom:12px;color:var(--gold-deep);}
+.travel-grid p{color:var(--ink-soft);}
+.badge-soon{
+  display:inline-flex;align-items:center;gap:6px;font-family:'Cormorant Garamond',serif;letter-spacing:.2em;
+  text-transform:uppercase;font-size:11px;background:var(--gold-soft);color:var(--ink);padding:5px 12px;border-radius:999px;margin-bottom:10px;
+}
+.map-wrap{margin:50px 0 70px;}
+.map-wrap svg{width:100%;height:auto;max-width:720px;display:block;margin:0 auto;}
+@media (max-width:760px){.travel-grid{grid-template-columns:1fr;gap:36px;}}
+
+.attractions{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.attraction{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:26px 24px;}
+.attraction h4{font-family:'Italiana',serif;font-size:1.1rem;margin-bottom:8px;}
+.attraction p{color:var(--ink-soft);font-size:16px;margin:0;}
+@media (max-width:900px){.attractions{grid-template-columns:1fr 1fr;}}
+@media (max-width:620px){.attractions{grid-template-columns:1fr;}}
+
+.weather-note{
+  margin-top:60px;text-align:center;max-width:62ch;margin-left:auto;margin-right:auto;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--ink-soft);
+}
+
+/* ---------- FAQ ---------- */
+#faq{background:var(--ivory-deep);padding:120px 0;}
+.faq-list{max-width:760px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:24px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--ink);
+}
+.faq-q .plus{font-family:'Italiana',serif;font-size:1.4rem;color:var(--gold-deep);transition:transform .3s;}
+.faq-item.open .plus{transform:rotate(135deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-a p{padding:0 4px 24px;color:var(--ink-soft);max-width:64ch;}
+
+/* ---------- RSVP ---------- */
+#rsvp{padding:130px 0 110px;text-align:center;position:relative;overflow:clip;}
+.rsvp-card{max-width:620px;margin:0 auto;}
+.rsvp-deadline{
+  font-family:'Cormorant Garamond',serif;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:34px;font-size:1.05rem;
+}
+.rsvp-buttons{
+  position:relative;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;
+}
+.gift-note{
+  margin-top:90px;padding-top:60px;border-top:1px solid var(--line);max-width:560px;margin-left:auto;margin-right:auto;
+}
+.gift-note .script{font-size:2rem;}
+.gift-note p{color:var(--ink-soft);}
+.gift-note .gift-btn{margin-top:14px;padding:15px 40px;font-size:14px;}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--slate-deep);color:var(--slate-ink);padding:60px 0 34px;text-align:center;
+}
+footer .mono{font-family:'Italiana',serif;font-size:1.6rem;color:var(--gold-pale);}
+footer .sub{font-family:'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin:10px 0 26px;color:var(--gold-pale);}
+footer .legal{font-size:13px;color:rgba(243,246,248,.82);}
+
+/* ---------- coming soon page (registry placeholder) ---------- */
+#registry{display:none;}
+#registry.active{display:block;}
+.soon-page{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:140px 28px 80px;background:var(--ivory-deep);
+}
+.soon-page h2{font-family:'Italiana',serif;font-size:2rem;margin-bottom:14px;}
+.soon-page p{color:var(--ink-soft);max-width:48ch;margin:0 auto 26px;}
+</style>
+</head>
+<body class="hero-gate scroll-lock">
+<noscript><style>#entrance{display:none !important;}body.scroll-lock{overflow:auto !important;}body.hero-gate header.nav{visibility:visible !important;opacity:1 !important;transform:none !important;pointer-events:auto !important;}</style></noscript>
+
+<!-- ======================= ENTRANCE SEAL ======================= -->
+<div id="entrance" role="dialog" aria-label="Wedding invitation">
+  <div class="seal-wrap">
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter"><span class="mono">N&amp;A</span></div>
+      <div class="env-flap"><span class="env-seal"></span></div>
+    </div>
+    <p class="script">You're Invited</p>
+    <p class="eyebrow">Nicole &amp; Aaron · Nov 12, 2027</p>
+    <button class="skip" id="skipEntrance" type="button">Open the invitation</button>
+  </div>
+</div>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav">
+  <div class="nav-row">
+    <a href="#home" class="brand">N<em>&amp;</em>A</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="mobileNav">
+      <a href="#welcome">Invitation</a>
+      <a href="#story">Our Story</a>
+      <a href="#weekend">Weekend</a>
+      <a href="#travel">Travel &amp; Stay</a>
+      <a href="#faq">FAQ</a>
+      <a href="#rsvp" class="cta">RSVP</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= HOME / HERO ======================= -->
+<section id="home">
+  <div class="hero">
+    <!-- Background: plays videos/hero-wave.mp4 once that file exists in /photos (see note below);
+         until then, the poster photo shows as a static background, so nothing looks broken. -->
+    <div class="hero-bg">
+      <video class="hero-video" autoplay muted loop playsinline
+             poster="photos/engagement-hero.jpg"
+             aria-label="Looping footage of waves at Key Largo">
+        <source src="videos/hero-wave.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow on-video">The Wedding Of</p>
+      <h1 class="names display">Nicole<span class="amp" id="heroAmp">&amp;</span>Aaron</h1>
+      <p class="hero-date">November 12, 2027 · Key Largo, Florida</p>
+      <button class="hero-enter" id="heroEnter" type="button" aria-label="Begin: enter the rest of the site">
+        <span class="he-label">Begin</span>
+        <span class="he-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 13l7 7 7-7"/></svg></span>
+      </button>
+    </div>
+    <svg class="tide-strip" viewBox="0 0 1000 64" preserveAspectRatio="none">
+      <path d="M0 40 C 150 10, 350 60, 500 36 S 800 8, 1000 38 L1000 64 L0 64 Z" fill="rgba(255,255,255,.14)"/>
+      <path d="M0 50 C 180 26, 360 66, 540 46 S 820 22, 1000 48 L1000 64 L0 64 Z" fill="rgba(255,255,255,.22)"/>
+      <g class="dolphin" fill="#ffffff" opacity=".92">
+        <path d="M0 6c3-6 9-8 13-6 3 1 3 4 1 6-2 1-2 3 0 4 3 2 2 5-1 6-4 1-9-1-12-6-1-2-2-3-1-4z"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ======================= WELCOME NOTE ======================= -->
+<section class="band" id="welcome">
+  <div class="container center reveal">
+    <p class="script" style="font-size:clamp(2.2rem,4vw,3rem);">Welcome to our wedding!</p>
+    <div class="divider blue"></div>
+    <p style="font-size:1.3rem;color:var(--ink);font-style:italic;font-family:'Cormorant Garamond',serif;">A long weekend at the water's edge in Key Largo — three days of sun, celebration, and the people we love most, right before we say &ldquo;I do.&rdquo;</p>
+    <p style="font-size:19px;color:var(--ink-soft);">We would be honored to have you with us as we celebrate the beginning of our life together. We've put together this little corner of the internet to share everything you need for the weekend — the schedule, where we're staying, and of course, how to RSVP.</p>
+    <p style="font-size:19px;color:var(--ink-soft);">Your presence means the world to us, and we cannot wait to celebrate with you in the Keys.</p>
+    <p class="script" style="font-size:1.6rem;margin-top:18px;">With love, Nicole &amp; Aaron</p>
+  </div>
+</section>
+
+<!-- ======================= COUNTDOWN ======================= -->
+<section class="countdown-wrap">
+  <p class="eyebrow">Until We Say &ldquo;I Do&rdquo;</p>
+  <h2 class="display">The countdown is on</h2>
+  <div class="clock tabular" id="clock">
+    <div class="unit"><span class="num" id="cd-days">00</span><span class="lbl">Days</span></div>
+    <div class="unit"><span class="num" id="cd-hours">00</span><span class="lbl">Hours</span></div>
+    <div class="unit"><span class="num" id="cd-mins">00</span><span class="lbl">Minutes</span></div>
+    <div class="unit"><span class="num" id="cd-secs">00</span><span class="lbl">Seconds</span></div>
+  </div>
+</section>
+
+<!-- ======================= OUR STORY ======================= -->
+<section id="story">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="script">Our Story</p>
+      <div class="divider"></div>
+      <p>The short version — ask us in person for the long one, we promise it's worth it.</p>
+    </div>
+
+    <div class="story-grid reveal">
+      <div class="story-copy">
+        <p class="lede">Every good love story starts somewhere unlikely. Ours started at a good old fashioned frat party.</p>
+        <p>We were college kids with nowhere to be and not a care in the world, a little tipsy and a lot carefree. Nicole was out celebrating her 21st birthday, and Aaron was crashing a party he wasn't technically invited to. We hit it off right away.</p>
+        <p>It didn't take long to realize we had more in common than either of us expected. We'd had similar childhoods and similar life experiences long before we met, and from that very first conversation it felt like the other person was on the exact same wavelength.</p>
+        <p>We never expected to fall in love the way we did. But we wouldn't change a single part of it for the world.</p>
+      </div>
+      <div class="story-photo wide"><img src="photos/engagement-manor-wide.jpg" alt="Nicole and Aaron walking together in a garden" width="1600" height="1065" loading="lazy"></div>
+    </div>
+
+    <div class="story-grid rev reveal" style="margin-top:110px;">
+      <div class="story-copy">
+        <p>What we do know for certain: it's been the easiest, most natural kind of love. The kind where plans for a quiet weekend keep turning into adventures, and where "just us" has somehow never once felt like enough people — we always want our favorite people around us too.</p>
+        <p>Which is exactly why we can't wait to marry each other surrounded by all of you, on a stretch of coastline we already love, for a whole weekend instead of just one day.</p>
+      </div>
+      <div class="story-photo"><img src="photos/engagement-laugh.jpg" alt="Nicole and Aaron laughing together" width="1065" height="1600" loading="lazy"></div>
+    </div>
+  </div>
+
+  <!-- filmstrip gallery -->
+  <div class="filmstrip" id="filmstrip">
+    <figure><img src="photos/engagement-portrait.jpg" alt="Engagement portrait of Nicole and Aaron" width="1065" height="1600" loading="lazy"><figcaption>Engaged</figcaption></figure>
+    <figure><img src="photos/engagement-cheek.jpg" alt="Nicole and Aaron cheek to cheek" width="1065" height="1600" loading="lazy"><figcaption>Still smitten</figcaption></figure>
+    <figure><img src="photos/playful-sunglasses.jpg" alt="Nicole and Aaron being silly together" width="1065" height="1600" loading="lazy"><figcaption>Also, ridiculous</figcaption></figure>
+    <figure><img src="photos/engagement-flowers.jpg" alt="Nicole and Aaron among flowers in a garden" width="1065" height="1600" loading="lazy"><figcaption>Our favorite kind of quiet</figcaption></figure>
+    <figure><img src="photos/engagement-hug.jpg" alt="Nicole and Aaron embracing" width="1065" height="1600" loading="lazy"><figcaption>Home, basically</figcaption></figure>
+    <figure><img src="photos/rooftop-sunset.jpg" alt="Nicole and Aaron at a rooftop bar at sunset" width="1350" height="1800" loading="lazy"><figcaption>Golden hour, always</figcaption></figure>
+    <figure><img src="photos/party-gown.jpg" alt="Nicole and Aaron dressed up for a night out" width="1350" height="1800" loading="lazy"><figcaption>Dressed up</figcaption></figure>
+    <figure><img src="photos/pool-float.jpg" alt="Nicole and Aaron floating in the ocean on a pool float" width="1616" height="1080" loading="lazy"><figcaption>Dressed down</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================= WEEKEND / SCHEDULE ======================= -->
+<section id="weekend">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="script">The Weekend</p>
+      <div class="divider"></div>
+      <p>Four days in the Keys. Here's how it's going to go.</p>
+    </div>
+
+    <div class="day reveal">
+      <div class="day-when"><span class="dow">Thursday</span><span class="script">Nov 11</span><div class="day-time">6:00 PM</div></div>
+      <div class="day-body">
+        <span class="chip">Coastal Casual</span>
+        <h3 class="day-title">Welcome Party</h3>
+        <p>Join us as we kick off the weekend with a sunset celebration by the water — good food, cold drinks, and a little time together before the festivities begin. We're looking forward to welcoming everyone to the Keys and starting the weekend off right.</p>
+        <p style="font-size:15px;color:var(--ink-faint);">Think effortless and put-together: sundresses, linen, relaxed button-downs. A little dressed up, but nothing too formal.</p>
+      </div>
+    </div>
+
+    <div class="day reveal">
+      <div class="day-when"><span class="dow">Friday</span><span class="script">Nov 12</span><div class="day-time">Ceremony 5:00 PM</div></div>
+      <div class="day-body">
+        <span class="chip">Island Formal</span>
+        <h3 class="day-title">Wedding Day</h3>
+        <p>The day we've been waiting for. Join us as we celebrate surrounded by our favorite people, beautiful views, lots of love, and a night to remember. We can't wait to celebrate with you!</p>
+        <p style="font-size:15px;color:var(--ink-faint);">Think elevated and elegant with a little island flair — colorful dresses, vibrant prints, lightweight suits, and fun statement pieces. Traditional all-black, we ask you leave at home.</p>
+      </div>
+    </div>
+
+    <div class="day reveal">
+      <div class="day-when"><span class="dow">Saturday</span><span class="script">Nov 13</span><div class="day-time">12:00 PM</div></div>
+      <div class="day-body">
+        <span class="chip">Swimsuits &amp; Sandals</span>
+        <h3 class="day-title">Boat Day</h3>
+        <p>A little adventure after the big day — paddleboarding, kayaking, and a snorkeling trip around everything the Keys have to offer. We'll have pub subs, snacks, and drinks to keep everyone fueled throughout the day.</p>
+        <p style="font-size:15px;color:var(--ink-faint);">Swimsuits, cover-ups, breezy clothes, sunglasses, and sandals. Come ready for a day in the sun.</p>
+      </div>
+    </div>
+
+    <div class="day reveal">
+      <div class="day-when"><span class="dow">Sunday</span><span class="script">Nov 14</span></div>
+      <div class="day-body">
+        <h3 class="day-title">Farewell Breakfast</h3>
+        <p>One last (slightly hungover) meal together before everyone heads home. Thank you for making the trip down — we'll see you again soon!</p>
+      </div>
+    </div>
+
+    <div class="ceremony-box reveal">
+      <div>
+        <h3>The Ceremony</h3>
+        <p>Our vows will be exchanged at Dolphin Point Villas at five o'clock in the evening. Please plan to arrive by 4:30&nbsp;PM to settle in and take in the view before we begin. Cocktails, dinner, and dancing overlooking the ocean follow immediately after.</p>
+        <p class="addr">101910 Overseas Highway, Key Largo, FL 33037</p>
+      </div>
+      <div>
+        <h3>Dress Code</h3>
+        <p>Island Formal is kindly requested — think elevated island elegance with vibrant colors, flowing fabrics, and lightweight, sophisticated styles. Tropical hues, sunset tones, and colorful prints are all very welcome in the Florida Keys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TRAVEL & STAY ======================= -->
+<section id="travel">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="script">Travel &amp; Stay</p>
+      <div class="divider"></div>
+      <p>Surrounded by turquoise water and swaying palm trees — the Florida Keys are the whole reason we picked a weekend instead of a day.</p>
+    </div>
+
+    <div class="travel-grid reveal">
+      <div>
+        <h3>Getting There</h3>
+        <p>The nearest airport is Miami International Airport (MIA), about 60–75 minutes north of Key Largo by car. We recommend flying in Thursday so you have time to settle in before the welcome party that evening.</p>
+      </div>
+      <div>
+        <span class="badge-soon">Booking link coming soon</span>
+        <h3>Where We're Staying</h3>
+        <p>We've reserved a limited number of accommodations at <strong>Dolphin Point Villas</strong>, where we'd love for you to stay and celebrate alongside us all weekend. Booking details will be sent directly to invited guests shortly. If you'd prefer other accommodations, or the villas fill up, we've also scouted a few nearby sister properties — we'd recommend booking early either way.</p>
+      </div>
+    </div>
+
+    <div class="map-wrap reveal" aria-hidden="true">
+      <svg viewBox="0 0 720 220" role="img" aria-label="Simple illustrated map showing the route from Miami International Airport to Key Largo, Florida">
+        <path d="M40 46 C 160 30, 260 150, 420 150 S 600 60, 680 176" fill="none" stroke="#a98f71" stroke-width="1.4" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <circle cx="40" cy="46" r="6" fill="#3e5a70"/>
+        <text x="54" y="42" font-family="Cormorant Garamond, serif" font-size="15" fill="#2b2521">Miami Intl. Airport</text>
+        <text x="54" y="60" font-family="Cormorant Garamond, serif" font-size="12" fill="#8a7f74">(MIA)</text>
+        <circle cx="680" cy="176" r="7" fill="#a9823f"/>
+        <text x="596" y="200" font-family="Cormorant Garamond, serif" font-size="15" fill="#2b2521">Key Largo</text>
+        <text x="500" y="118" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#5a504971">~60–75 minutes</text>
+      </svg>
+    </div>
+
+    <div class="sec-head reveal" style="margin-bottom:40px;">
+      <p class="script" style="font-size:2.2rem;">While You're Here</p>
+      <p>A few of our favorite ways to spend extra time in the Keys, before or after the weekend.</p>
+    </div>
+    <div class="attractions reveal">
+      <div class="attraction">
+        <h4>John Pennekamp Coral Reef State Park</h4>
+        <p>The first undersea park in the U.S. — snorkel or dive the reef, or visit the famous Christ of the Abyss statue just offshore.</p>
+      </div>
+      <div class="attraction">
+        <h4>The African Queen</h4>
+        <p>Take a ride on the actual steamboat from the 1951 Bogart &amp; Hepburn film — a 90-minute cruise or a sunset dinner trip.</p>
+      </div>
+      <div class="attraction">
+        <h4>Dolphin Encounters</h4>
+        <p>Fitting, given the venue — Key Largo is home to a few dolphin encounter programs if you'd like to meet some locals.</p>
+      </div>
+      <div class="attraction">
+        <h4>Caribbean Club</h4>
+        <p>A waterfront dive bar whose exterior appears in the film <em>Key Largo</em>, with sunset views and movie memorabilia inside.</p>
+      </div>
+      <div class="attraction">
+        <h4>Harry Harris Park</h4>
+        <p>A relaxed, locals-favorite beach and park with calm water, picnic tables, and a boat ramp — good for an easy afternoon.</p>
+      </div>
+      <div class="attraction">
+        <h4>Sunset on the Water</h4>
+        <p>However you spend the day, end it dockside — the Keys do not disappoint when it comes to a sunset and a cold drink.</p>
+      </div>
+    </div>
+
+    <p class="weather-note reveal">While Florida weather can be unpredictable, November is typically one of the most beautiful times to visit the Keys — warm days around 80&deg;F, lower humidity, and breezy evenings in the 70s. Pack light, but bring a layer for the evening.</p>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="script">Questions?</p>
+      <div class="divider"></div>
+      <p>We tried to answer everything below — if we missed something, just reach out directly.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q"><span>What is the dress code?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>It varies a little by day — coastal casual for the welcome party, island formal for the wedding, and swimsuits for boat day. See the Weekend section above for the full breakdown by event.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Can I bring my kids, or a plus one?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>As this is a small and intimate gathering, we kindly ask that only those listed on the invitation attend. While we absolutely adore your little ones, we're keeping the event adults-only. We appreciate your understanding.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What if I have dietary restrictions?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>We want to make sure everyone can enjoy their meals during the reception, so please let us know in your RSVP if you or anyone in your party has dietary considerations or food allergies.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Is there parking at the venue?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — there are plenty of parking spaces available at the venue, including overnight.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Can I take photos or video during the ceremony?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>We kindly ask that our ceremony remain unplugged. We've invested in a wonderful photographer to capture these moments, so we invite you to put your phones away and be fully present with us. Once the ceremony concludes, feel free to capture all the memories you'd like!</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What's the weather like in Florida in November?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Typically one of the nicest times of year in the Keys — warm days around 80&deg;F, lower humidity, and breezy evenings in the 70s. We'd pack light, with one layer for the evenings.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RSVP ======================= -->
+<section id="rsvp">
+  <div class="container rsvp-card">
+    <p class="script" style="font-size:clamp(2.6rem,5vw,3.6rem);">Kindly Reply</p>
+    <p class="rsvp-deadline">Please let us know by <strong>September 1, 2027</strong> — we can't wait to celebrate with you (and we're really hoping you say yes).</p>
+
+    <div class="rsvp-buttons" id="rsvpButtons">
+      <a class="btn blue" id="replyBtn" href="https://www.aisleplanner.com/app/v2/our-wedding/nicoleandaaron/rsvp" target="_blank" rel="noopener">Reply</a>
+    </div>
+
+    <div class="gift-note">
+      <p class="script">Your Presence Is All We Ask For</p>
+      <p>Truly — but if you'd like to help us kick off married life with a little adventure, we've put together a registry to make it easy.</p>
+      <a class="btn blue gift-btn" id="registryBtn" href="https://www.aisleplanner.com/app/v2/our-wedding/nicoleandaaron/rsvp" target="_blank" rel="noopener">Visit Our Registry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="mono">N &amp; A</div>
+  <div class="sub">November 12, 2027 &middot; Key Largo, Florida</div>
+  <div class="legal">We can't wait to celebrate with you.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- always start at the top ---------- */
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+  window.scrollTo(0,0);
+
+  /* ---------- entrance: the invitation waits to be opened ---------- */
+  var entrance = document.getElementById('entrance');
+  var skipBtn = document.getElementById('skipEntrance');
+  var envelopeEl = entrance && entrance.querySelector('.envelope');
+  function unlockScroll(){ document.body.classList.remove('scroll-lock'); }
+  function focusBegin(){ var b=document.getElementById('heroEnter'); if(b){ try{ b.focus({preventScroll:true}); }catch(e){} } }
+  function closeEntrance(){
+    if(!entrance || entrance.classList.contains('hide') || entrance.classList.contains('cracking')) return;
+    entrance.classList.add('cracking');
+    window.scrollTo(0,0);
+    setTimeout(function(){ entrance.classList.add('hide'); window.scrollTo(0,0); focusBegin(); }, reduceMotion ? 0 : 950);
+  }
+  if(entrance){
+    if(reduceMotion){ entrance.classList.add('hide'); focusBegin(); }
+    else{
+      skipBtn.addEventListener('click', closeEntrance);
+      if(envelopeEl){ envelopeEl.addEventListener('click', closeEntrance); }
+      try{ skipBtn.focus({preventScroll:true}); }catch(e){}
+    }
+  } else { unlockScroll(); }
+
+  /* ---------- hero gate: a chrome-free landing page. the nav stays hidden
+     until the second section is reached (via Begin, or by scrolling there) ---------- */
+  var homeSection = document.getElementById('home');
+  var heroEnter = document.getElementById('heroEnter');
+  var navTicking = false;
+  var spyIds = ['welcome','story','weekend','travel','faq','rsvp'];
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('nav.links a:not(.cta)'));
+  function updateNav(){
+    navTicking = false;
+    var reached = homeSection ? (window.scrollY > homeSection.offsetHeight - 140) : true;
+    document.body.classList.toggle('hero-gate', !reached);
+    /* scroll-spy: underline the nav link for the section currently in view
+       (the RSVP button is exempt: reaching #rsvp clears the underline) */
+    var line = window.innerHeight * 0.35, current = null;
+    for(var i=0;i<spyIds.length;i++){
+      var el = document.getElementById(spyIds[i]);
+      if(el && el.getBoundingClientRect().top <= line){ current = spyIds[i]; }
+    }
+    if(current === 'rsvp') current = null;
+    spyLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  }
+  function requestNavUpdate(){ if(!navTicking){ navTicking = true; requestAnimationFrame(updateNav); } }
+  window.addEventListener('scroll', requestNavUpdate, {passive:true});
+  window.addEventListener('resize', requestNavUpdate);
+  updateNav();
+  if(heroEnter){
+    heroEnter.addEventListener('click', function(){
+      unlockScroll();
+      var next = document.getElementById('welcome');
+      if(next){ next.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  }
+
+  /* ---------- mobile nav ---------- */
+  var burger = document.getElementById('burger');
+  var mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', function(){
+    var open = mobileNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileNav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  /* ---------- scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- countdown ---------- */
+  var target = new Date('2027-11-12T17:00:00-05:00').getTime();
+  var dEl=document.getElementById('cd-days'), hEl=document.getElementById('cd-hours'),
+      mEl=document.getElementById('cd-mins'), sEl=document.getElementById('cd-secs');
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff < 0) diff = 0;
+    var days = Math.floor(diff / 86400000);
+    var hours = Math.floor(diff % 86400000 / 3600000);
+    var mins = Math.floor(diff % 3600000 / 60000);
+    var secs = Math.floor(diff % 60000 / 1000);
+    dEl.textContent = days; hEl.textContent = pad(hours); mEl.textContent = pad(mins); sEl.textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- filmstrip: auto-advance every 5s (pauses on hover/touch, loops) ---------- */
+  var filmstrip = document.getElementById('filmstrip');
+  if(filmstrip && !reduceMotion){
+    var filmPaused = false, filmVisible = false;
+    filmstrip.addEventListener('touchstart', function(){ filmPaused = true; }, {passive:true});
+    filmstrip.addEventListener('touchend', function(){ setTimeout(function(){ filmPaused = false; }, 4000); }, {passive:true});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ filmVisible = es[0].isIntersecting; }, {threshold:.25}).observe(filmstrip);
+    } else { filmVisible = true; }
+    setInterval(function(){
+      if(filmPaused || filmstrip.matches(':hover') || !filmVisible || document.hidden) return;
+      var fig = filmstrip.querySelector('figure');
+      if(!fig) return;
+      var step = fig.getBoundingClientRect().width + 14;
+      var max = filmstrip.scrollWidth - filmstrip.clientWidth;
+      if(filmstrip.scrollLeft >= max - 4){ filmstrip.scrollTo({left:0, behavior:'smooth'}); }
+      else { filmstrip.scrollBy({left:step, behavior:'smooth'}); }
+    }, 5000);
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  /* ---------- easter egg: a little gold confetti burst for the reply ---------- */
+  var yesBtn = document.getElementById('replyBtn');
+  if(yesBtn && !reduceMotion){
+    var confettiColors = ['var(--gold)','var(--gold-soft)','var(--slate)','var(--ink)','var(--sand-deep)'];
+    yesBtn.addEventListener('click', function(){
+      var rect = yesBtn.getBoundingClientRect();
+      var originX = rect.left + rect.width/2, originY = rect.top + rect.height/2;
+      for(var i=0;i<26;i++){
+        var bit = document.createElement('span');
+        var angle = Math.random()*Math.PI*2;
+        var dist = 70 + Math.random()*150;
+        var dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist - 40;
+        var rot = (Math.random()*520 - 260).toFixed(0);
+        var size = 6 + Math.random()*6;
+        bit.style.cssText = [
+          'position:fixed','left:'+originX+'px','top:'+originY+'px',
+          'width:'+size+'px','height:'+(size*.42)+'px',
+          'background:'+confettiColors[i % confettiColors.length],
+          'border-radius:1px','pointer-events:none','z-index:9000',
+          'opacity:1','transform:translate(-50%,-50%) rotate(0deg)',
+          'transition:transform 1.05s cubic-bezier(.17,.89,.32,1.1), opacity 1.05s ease .25s'
+        ].join(';');
+        document.body.appendChild(bit);
+        (function(bit, dx, dy, rot){
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){
+              bit.style.transform = 'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) rotate('+rot+'deg)';
+              bit.style.opacity = '0';
+            });
+          });
+        })(bit, dx, dy, rot);
+        setTimeout(function(b){ return function(){ b.remove(); }; }(bit), 1400);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
